@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Datos Cliente </title>
+        <!-- Enlace a la hoja de estilos -->
+        <link href = "estilitos.css" rel = "stylesheet"/>
+    </head>
+
+<body>
+
+    <header>
+        <h1> Registro De Clientes </h1>
+    </header>
+
+    <section class="contenedor">
+        <div class="caja">
+            <p> Ingrese sus datos </p>
+
+            <!-- Formulario para ingresar datos del cliente -->
+            <form id="clienteForm">
+                <!-- Campo para la cédula -->
+                <label for="cedula">Cedula;</label>
+                <input type="text" id="cedula" name="cedula" required>
+                <br>
+
+                <!-- Campo para el nombre -->
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+                <br>
+
+                <!-- Campo para el apellido -->
+                <label for="apellido">Apellido;</label>
+                <input type="text" id="apellido" name="apellido" required>
+                <br>
+
+                <!-- Campo para el correo electrónico -->
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" required>
+                <br>
+
+                <!-- Campo para el teléfono -->
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" name="telefono" required>
+                <br>
+
+                <!-- Campo para la fecha de nacimiento -->
+                <label for="fecha_nacimiento">Fecha de nacimiento;</label>
+                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                <br>
+
+                <!-- Botón para enviar el formulario -->
+                <button type="submit">Guardar</button>
+            </form>
+
+            <!-- Mensajes de validación o éxito -->
+            <div id="mensaje"></div>
+        </div>
+    </section>
+    <!-- Pie de página -->
+    <p> @alejx.ghx </p>
+        <script>
+            // Evento para manejar el envío del formulario
+            document.getElementById('clienteForm').addEventListener('submit', function(event) {
+                event.preventDefault(); // Evita el envío por defecto
+
+                // Obtener valores de los campos
+                const nombre = document.getElementById('nombre').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const telefono = document.getElementById('telefono').value.trim();
+                const cedula = document.getElementById('cedula').value.trim();
+                const apellido = document.getElementById('apellido').value.trim();
+                const fecha_nacimiento = document.getElementById('fecha_nacimiento').value;
+
+                // Validaciones simples
+                let mensaje = "";
+                // Validar nombre
+                if (nombre === "") {
+                    mensaje += "El nombre es obligatorio.<br>";
+                }
+                if (!/^[A-Za-záéíóúÁÉÍÓÚñÑ ]{3,}$/.test(nombre)) {
+                    mensaje += "El nombre debe tener solo letras y al menos 3 caracteres.<br>";
+                }
+                // Validar apellido
+                if (!/^[A-Za-záéíóúÁÉÍÓÚñÑ ]{3,}$/.test(apellido)) {
+                    mensaje += "El apellido debe tener solo letras y al menos 3 caracteres.<br>";
+                }
+                // Validar cédula
+                if (!/^\d{10}$/.test(cedula)) {
+                    mensaje += "La cédula debe tener 10 números.<br>";
+                }
+                // Validar correo electrónico
+                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+                    mensaje += "Correo electrónico inválido.<br>";
+                }
+                // Validar teléfono
+                if (!/^[0-9]{7,10}$/.test(telefono)) {
+                    mensaje += "El teléfono solo debe contener entre 7 y 10 números.<br>";
+                }
+
+                // Validar fecha de nacimiento y edad
+                if (!fecha_nacimiento) {
+                    mensaje += "La fecha de nacimiento es obligatoria.<br>";
+                } else {
+                    const hoy = new Date();
+                    const fechaNac = new Date(fecha_nacimiento);
+                    const edad = hoy.getFullYear() - fechaNac.getFullYear();
+                    if (edad < 18) {
+                        mensaje += "Debes ser mayor de edad.<br>";
+                    }
+                }
+                // Mostrar mensajes de error o éxito
+                if (mensaje) {
+                    document.getElementById('mensaje').innerHTML = "<span style='color:red'>" + mensaje + "</span>";
+                } else {
+                    document.getElementById('mensaje').innerHTML = "<span style='color:green'>Datos guardados correctamente.</span>";
+                    // Aquí puedes agregar el código para guardar los datos o enviarlos a un servidor
+                }
+            });
+
+    </script>
+</body>
+</html>
